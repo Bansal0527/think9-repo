@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "presentation-creator": {
+      "source": "mblode/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/presentation-creator/SKILL.md",
+      "computedHash": "734d8080b2fe330b36c0cb1b4120ea30bcb44749a4677b3cd285ee1621006dda"
+    }
+  }
+}

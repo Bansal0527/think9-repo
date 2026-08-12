@@ -272,10 +272,17 @@ st.markdown(
         font-size: 0.98rem;
       }
 
-      div[data-testid="stDataFrame"] {
+      div[data-testid="stDataFrame"],
+      div[data-testid="stDataFrameResizable"] {
         border: 1px solid var(--line);
         background: var(--surface);
         border-radius: 6px;
+        overflow: auto !important;
+      }
+      /* Keep glide grid scrollable inside fixed-height frames */
+      div[data-testid="stDataFrame"] [data-testid="stDataFrameGlideDataEditor"],
+      div[data-testid="stDataFrameResizable"] > div {
+        overflow: auto !important;
       }
 
       .stButton > button[kind="primary"] {
@@ -288,12 +295,17 @@ st.markdown(
         border: 1px solid var(--line);
       }
 
-      /* Soften expander chrome */
+      /* Soften expander chrome without clipping nested tables */
       [data-testid="stExpander"] {
         background: var(--surface);
         border: 1px solid var(--line);
         border-radius: 6px;
         margin-bottom: 0.55rem;
+        overflow: visible !important;
+      }
+      [data-testid="stExpander"] details,
+      [data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+        overflow: visible !important;
       }
     </style>
     """,
@@ -332,17 +344,27 @@ def to_df(classified):
     )
 
 
-def chart_layout(fig: go.Figure, height: int = 300) -> go.Figure:
+def chart_layout(
+    fig: go.Figure,
+    height: int = 300,
+    *,
+    horizontal: bool = False,
+) -> go.Figure:
     fig.update_layout(
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Source Sans 3, sans-serif", color="#64748B", size=12),
-        margin=dict(t=28, b=16, l=8, r=8),
+        margin=dict(t=28, b=16, l=88 if horizontal else 8, r=8),
         height=height,
         legend=dict(orientation="h", yanchor="bottom", y=1.02, x=0, font=dict(size=11)),
+        bargap=0.35,
     )
-    fig.update_xaxes(showgrid=False, linecolor="#E2E8F0", tickangle=0)
-    fig.update_yaxes(showgrid=True, gridcolor="#EEF2F7", zeroline=False)
+    if horizontal:
+        fig.update_xaxes(showgrid=True, gridcolor="#EEF2F7", zeroline=False, title=None)
+        fig.update_yaxes(showgrid=False, linecolor="#E2E8F0", title=None, automargin=True)
+    else:
+        fig.update_xaxes(showgrid=False, linecolor="#E2E8F0", tickangle=0, title=None, automargin=True)
+        fig.update_yaxes(showgrid=True, gridcolor="#EEF2F7", zeroline=False, title=None)
     return fig
 
 
@@ -432,17 +454,23 @@ def main():
         with left:
             st.markdown('<div class="section-label">By category</div>', unsafe_allow_html=True)
             if len(df):
-                cat_counts = df["category_label"].value_counts().reset_index()
-                cat_counts.columns = ["category", "count"]
+                cat_counts = (
+                    df["category_label"]
+                    .value_counts()
+                    .rename_axis("category")
+                    .reset_index(name="count")
+                    .sort_values("count", ascending=True)
+                )
                 fig = px.bar(
                     cat_counts,
-                    x="category",
-                    y="count",
+                    x="count",
+                    y="category",
+                    orientation="h",
                     color_discrete_sequence=["#1B4D6E"],
                 )
-                fig.update_traces(hovertemplate="%{x}: %{y}<extra></extra>")
+                fig.update_traces(hovertemplate="%{y}: %{x}<extra></extra>")
                 st.plotly_chart(
-                    chart_layout(fig),
+                    chart_layout(fig, height=360, horizontal=True),
                     use_container_width=True,
                     config={"displayModeBar": False},
                 )
@@ -474,7 +502,12 @@ def main():
             .rename(columns={"category_label": "category"})
             .sort_values(["severity", "brand"])
         )
-        st.dataframe(snap, use_container_width=True, hide_index=True, height=320)
+        st.dataframe(
+            snap,
+            use_container_width=True,
+            hide_index=True,
+            height=420,
+        )
 
     with tab_themes:
         st.markdown(
@@ -511,6 +544,7 @@ def main():
                         subset[["brand", "sku", "severity", "summary"]],
                         use_container_width=True,
                         hide_index=True,
+                        height=min(360, 48 + len(subset) * 38),
                     )
 
     with tab_hitl:

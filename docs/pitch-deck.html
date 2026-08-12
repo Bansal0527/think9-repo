@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Think9 Feedback & Quality Hub | Mayank Bansal</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@400;500;600&display=swap');
+
+    :root {
+      --bg: #0B0F14;
+      --fg: #F4F7FA;
+      --muted: #8B9AAB;
+      --hairline: #243041;
+      --card: #121820;
+      --teal: #2DD4BF;
+      --blue: #5B8DEF;
+      --amber: #F5B942;
+      --rose: #F07178;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      background: #000;
+      color: var(--fg);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .slide {
+      width: 13.333in;
+      height: 7.5in;
+      padding: 0.72in 0.85in 0.7in;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 6px;
+      background: var(--accent, var(--teal));
+    }
+
+    .label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent, var(--teal));
+      margin-bottom: 0.35in;
+    }
+
+    h1 {
+      font-family: 'IBM Plex Serif', Georgia, serif;
+      font-weight: 500;
+      font-size: 54px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      max-width: 11in;
+      text-wrap: balance;
+    }
+
+    h1.display {
+      font-size: 64px;
+      line-height: 1.02;
+    }
+
+    .sub {
+      margin-top: 0.28in;
+      font-size: 20px;
+      line-height: 1.45;
+      color: var(--muted);
+      max-width: 9.5in;
+    }
+
+    .footer {
+      position: absolute;
+      left: 0.85in;
+      right: 0.85in;
+      bottom: 0.38in;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid var(--hairline);
+      padding-top: 0.16in;
+    }
+
+    .progress {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: var(--hairline);
+    }
+    .progress > span {
+      display: block;
+      height: 100%;
+      background: var(--accent, var(--teal));
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.28in;
+      margin-top: 0.45in;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 0.45in;
+      margin-top: 0.35in;
+      align-items: start;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.22in;
+      margin-top: 0.4in;
+    }
+    .grid-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.22in;
+      margin-top: 0.45in;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 0.28in 0.28in 0.3in;
+      min-height: 2.1in;
+    }
+    .card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 0.14in;
+      color: var(--fg);
+    }
+    .card p, .card li {
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .card ul { padding-left: 0.18in; }
+    .card li { margin-bottom: 0.08in; }
+
+    .metric {
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 0.28in;
+      text-align: left;
+    }
+    .metric .n {
+      font-family: 'IBM Plex Serif', Georgia, serif;
+      font-size: 42px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      color: var(--fg);
+      line-height: 1;
+    }
+    .metric .t {
+      margin-top: 0.12in;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .pipeline {
+      display: flex;
+      align-items: stretch;
+      gap: 0.1in;
+      margin-top: 0.5in;
+    }
+    .pipe-step {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 0.22in 0.16in;
+      text-align: center;
+      position: relative;
+    }
+    .pipe-step .num {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent, var(--teal));
+      margin-bottom: 0.1in;
+    }
+    .pipe-step .name {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 0.08in;
+    }
+    .pipe-step .desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .pipe-arrow {
+      width: 0.22in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.3in;
+      margin-top: 0.4in;
+    }
+    .compare .box {
+      border-radius: 10px;
+      padding: 0.32in;
+      min-height: 3.2in;
+      border: 1px solid var(--hairline);
+    }
+    .compare .before { background: #151015; border-color: #3a2430; }
+    .compare .after { background: #0f1a18; border-color: #1f3d38; }
+    .compare .tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.18in;
+    }
+    .before .tag { color: var(--rose); }
+    .after .tag { color: var(--teal); }
+    .compare h3 {
+      font-family: 'IBM Plex Serif', Georgia, serif;
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 0.2in;
+    }
+    .compare li {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0 0 0.12in 0.18in;
+      line-height: 1.4;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.2in;
+      margin-top: 0.45in;
+      position: relative;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0.28in;
+      left: 0.2in;
+      right: 0.2in;
+      height: 2px;
+      background: var(--hairline);
+    }
+    .week {
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 0.28in 0.22in;
+      position: relative;
+    }
+    .week .dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--accent, var(--blue));
+      margin-bottom: 0.2in;
+      box-shadow: 0 0 0 4px #0B0F14;
+    }
+    .week h3 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent, var(--blue));
+      margin-bottom: 0.12in;
+    }
+    .week p {
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .viz-bars {
+      margin-top: 0.2in;
+      display: flex;
+      flex-direction: column;
+      gap: 0.14in;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 1.2in 1fr 0.4in;
+      gap: 0.12in;
+      align-items: center;
+    }
+    .bar-row span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .bar-track {
+      height: 10px;
+      background: #1a2230;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #1B4D6E, var(--teal));
+    }
+
+    .title-meta {
+      margin-top: 0.55in;
+      display: flex;
+      gap: 0.5in;
+      align-items: center;
+    }
+    .avatar {
+      width: 0.72in;
+      height: 0.72in;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1B4D6E, #2DD4BF);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.04em;
+      color: white;
+      flex-shrink: 0;
+    }
+    .meta-text .name {
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .meta-text .role {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 0.04in;
+    }
+
+    .pill {
+      display: inline-block;
+      border: 1px solid var(--hairline);
+      border-radius: 99px;
+      padding: 0.06in 0.16in;
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 0.1in;
+      margin-top: 0.2in;
+    }
+
+    .big-quote {
+      margin-top: 0.55in;
+      font-family: 'IBM Plex Serif', Georgia, serif;
+      font-size: 36px;
+      font-weight: 500;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      max-width: 11in;
+    }
+    .big-quote em {
+      font-style: normal;
+      color: var(--teal);
+    }
+
+    .diagram {
+      margin-top: 0.35in;
+      background: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 0.35in;
+    }
+    .flow-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.12in;
+    }
+    .node {
+      flex: 1;
+      text-align: center;
+      padding: 0.2in 0.1in;
+      border-radius: 8px;
+      background: #0B0F14;
+      border: 1px solid var(--hairline);
+    }
+    .node.hitl {
+      border-color: var(--teal);
+      box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.25);
+    }
+    .node .n-title { font-size: 13px; font-weight: 600; }
+    .node .n-sub { font-size: 11px; color: var(--muted); margin-top: 0.05in; }
+    .arrow { color: var(--muted); font-size: 16px; }
+
+    .sources {
+      display: flex;
+      gap: 0.15in;
+      margin-top: 0.28in;
+      flex-wrap: wrap;
+    }
+    .source-chip {
+      background: #0B0F14;
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 0.1in 0.16in;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    ul.clean {
+      margin-top: 0.35in;
+      list-style: none;
+    }
+    ul.clean li {
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--fg);
+      padding: 0.14in 0 0.14in 0.28in;
+      border-bottom: 1px solid var(--hairline);
+      position: relative;
+    }
+    ul.clean li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.28in;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent, var(--teal));
+    }
+    ul.clean li span {
+      color: var(--muted);
+      display: block;
+      font-size: 14px;
+      margin-top: 0.04in;
+    }
+
+    .close-cta {
+      margin-top: 0.45in;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2in;
+      background: #122029;
+      border: 1px solid #1f4a5c;
+      border-radius: 10px;
+      padding: 0.22in 0.3in;
+    }
+    .close-cta strong { color: var(--teal); font-size: 15px; }
+    .close-cta span { color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- 1 Title -->
+  <section class="slide" style="--accent: var(--teal)">
+    <div class="label">Think9 AI &amp; Intelligence Challenge · Track 5</div>
+    <h1 class="display">Feedback &amp; Quality Hub</h1>
+    <p class="sub">A central agentic system that turns scattered customer feedback into portfolio-wide quality alerts and growth signals.</p>
+    <div class="title-meta">
+      <div class="avatar">MB</div>
+      <div class="meta-text">
+        <div class="name">Mayank Bansal</div>
+        <div class="role">Submission · Working POC + 30-day implementation plan</div>
+      </div>
+    </div>
+    <div class="pill">Customer Feedback</div>
+    <div class="pill">Cross-brand intelligence</div>
+    <div class="pill">Human-in-the-loop</div>
+    <div class="footer"><span>Mayank Bansal</span><span>01 / 10</span></div>
+    <div class="progress"><span style="width:10%"></span></div>
+  </section>
+
+  <!-- 2 Problem -->
+  <section class="slide" style="--accent: var(--rose)">
+    <div class="label">Problem</div>
+    <h1>Feedback is trapped<br/>inside brand silos</h1>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Slow quality detection</h3>
+        <p>Bad batches and packaging failures surface late, brand by brand, after refunds and trust damage.</p>
+      </div>
+      <div class="card">
+        <h3>No portfolio view</h3>
+        <p>Shared packaging and logistics vendors never get renegotiated because patterns stay invisible.</p>
+      </div>
+      <div class="card">
+        <h3>Lost growth hooks</h3>
+        <p>“Please launch X” requests die in DMs and reviews instead of reaching a roadmap.</p>
+      </div>
+    </div>
+    <div class="footer"><span>Mayank Bansal · Think9 Challenge</span><span>02 / 10</span></div>
+    <div class="progress"><span style="width:20%"></span></div>
+  </section>
+
+  <!-- 3 Position -->
+  <section class="slide" style="--accent: var(--amber)">
+    <div class="label">Position</div>
+    <h1>Chatbots are not enough</h1>
+    <p class="big-quote">Think9 needs a <em>central intelligence layer</em>, not another per-brand inbox assistant.</p>
+    <ul class="clean">
+      <li>Continuous multi-source triage at portfolio scale<span>Reviews, support chats, social, email</span></li>
+      <li>Agents draft. Humans release.<span>HITL is mandatory before brand teams are notified</span></li>
+      <li>Value is cross-brand<span>Shared QC, packaging, logistics, and roadmap bets</span></li>
+    </ul>
+    <div class="footer"><span>Mayank Bansal · Think9 Challenge</span><span>03 / 10</span></div>
+    <div class="progress"><span style="width:30%"></span></div>
+  </section>
+
+  <!-- 4 Solution before/after -->
+  <section class="slide" style="--accent: var(--teal)">
+    <div class="label">Solution</div>
+    <h1>From scattered noise to<br/>actionable portfolio signal</h1>
+    <div class="compare">
+      <div class="box before">
+        <div class="tag">Before</div>
+        <h3>Reactive. Siloed. Manual.</h3>
+        <ul>
+          <li>Each brand reads its own reviews</li>
+          <li>Quality issues found late</li>
+          <li>No shared packaging insight</li>
+          <li>Growth asks stay buried</li>
+        </ul>
+      </div>
+      <div class="box after">
+        <div class="tag">After</div>
+        <h3>Proactive. Central. Agent-led.</h3>
+        <ul>
+          <li>One hub across 30+ brands</li>
+          <li>Critical alerts in hours, not weeks</li>
+          <li>Cross-brand themes auto-clustered</li>
+          <li>Growth hooks logged for product</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>Mayank Bansal · Think9 Challenge</span><span>04 / 10</span></div>
+    <div class="progress"><span style="width:40%"></span></div>
+  </section>
+
+  <!-- 5 Architecture -->
+  <section class="slide" style="--accent: var(--blue)">
+    <div class="label">Architecture</div>
+    <h1>Agent pipeline with a hard HITL gate</h1>
+    <div class="diagram">
+      <div class="flow-row">
+        <div class="node"><div class="n-title">Ingest</div><div class="n-sub">Normalize brand, SKU, channel</div></div>
+        <div class="arrow">→</div>
+        <div class="node"><div class="n-title">Classify</div><div class="n-sub">Category, severity, action</div></div>
+        <div class="arrow">→</div>
+        <div class="node"><div class="n-title">Cluster</div><div class="n-sub">Cross-brand themes</div></div>
+        <div class="arrow">→</div>
+        <div class="node"><div class="n-title">Alert</div><div class="n-sub">Draft urgent + theme alerts</div></div>
+        <div class="arrow">→</div>
+        <div class="node hitl"><div class="n-title">HITL</div><div class="n-sub">Approve or dismiss</div></div>
+        <div class="arrow">→</div>
+        <div class="node"><div class="n-title">Notify</div><div class="n-sub">Brand / Quality / Product</div></div>
+      </div>
+      <div class="sources">
+        <div class="source-chip">Marketplace reviews</div>
+        <div class="source-chip">Support chats</div>
+        <div class="source-chip">Social mentions</div>
+        <div class="source-chip">Email tickets</div>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:0.28in;font-size:16px;">Nothing reaches a brand channel until a human approves. False positives train the next model cycle.</p>
+    <div class="footer"><span>Mayank Bansal · Think9 Challenge</span><span>05 / 10</span></div>
+    <div class="progress"><span style="width:50%"></span></div>
+  </section>
+
+  <!-- 6 POC metrics -->
+  <section class="slide" style="--accent: var(--teal)">
+    <div class="label">Proof of concept</div>
+    <h1>Working demo. Real triage loop.</h1>
+    <div class="grid-metrics">
+      <div class="metric"><div class="n">5</div><div class="t">Pilot brands</div></div>
+      <div class="metric"><div class="n">38</div><div class="t">Feedback items ingested</div></div>
+      <div class="metric"><div class="n">10</div><div class="t">Themes clustered</div></div>
+      <div class="metric"><div class="n">17</div><div class="t">Alerts pending HITL</div></div>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="label" style="margin:0.35in 0 0.15in;font-size:11px;">Issue mix in demo set</div>
+        <div class="viz-bars">
+          <div class="bar-row"><span>Quality</span><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div><span>13</span></div>
+          <div class="bar-row"><span>Packaging</span><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div><span>5</span></div>
+          <div class="bar-row"><span>Growth</span><div class="bar-track"><div class="bar-fill" style="width:48%"></div></div><span>6</span></div>
+          <div class="bar-row"><span>Shipping</span><div class="bar-track"><div class="bar-fill" style="width:28%"></div></div><span>3</span></div>
+        </div>
+      </div>
+      <div class="card" style="min-height:auto;margin-top:0.35in;">
+        <h3>What the demo proves</h3>
+        <ul>
+          <li>Offline classifier works without an API key</li>
+          <li>Cross-brand packaging and QC themes surface automatically</li>
+          <li>HITL queue supports approve / dismiss</li>
+          <li>Streamlit UI ready for walkthrough</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>Mayank Bansal · Think9 Challenge</span><span>06 / 10</span></div>
+    <div class="progress"><span style="width:60%"></span></div>
+  </section>
+
+  <!-- 7 How it works brands -->
+  <section class="slide" style="--accent: var(--blue)">
+    <div class="label">How it works</div>
+    <h1>One pipeline. Five brand worlds.</h1>
+    <div class="grid-4" style="margin-top:0.5in;">
+      <div class="card"><h3>AuraGlow</h3><p>Skincare leaks, SPF requests, formula consistency.</p></div>
+      <div class="card"><h3>PureSip</h3><p>Taste defects, trial packs, subscription asks.</p></div>
+      <div class="card"><h3>NestWell</h3><p>Cold-water dissolve failures, child-safe packaging.</p></div>
+      <div class="card"><h3>FitFuel / SoftPaws</h3><p>Seal integrity, safety concerns, refill formats.</p></div>
+    </div>
+    <p class="sub" style="margin-top:0.35in;font-size:16px;">The point is not five dashboards. It is one intelligence layer that finds what brands share.</p>
+    <div class="footer"><span>Mayank Bansal · Think9 Challenge</span><span>07 / 10</span></div>
+    <div class="progress"><span style="width:70%"></span></div>
+  </section>
+
+  <!-- 8 Roadmap -->
+  <section class="slide" style="--accent: var(--blue)">
+    <div class="label">30-day plan</div>
+    <h1>Ship a live MVP in one month</h1>
+    <div class="timeline">
+      <div class="week">
+        <div class="dot"></div>
+        <h3>Week 1</h3>
+        <p>Postgres schema. Two live connectors. 200-item eval set at 80%+ accuracy.</p>
+      </div>
+      <div class="week">
+        <div class="dot"></div>
+        <h3>Week 2</h3>
+        <p>Embedding clusters. Slack stub. First real cross-brand insight.</p>
+      </div>
+      <div class="week">
+        <div class="dot"></div>
+        <h3>Week 3</h3>
+        <p>HITL product UI. Approve routes to Slack / Linear. Audit trail.</p>
+      </div>
+      <div class="week">
+        <div class="dot"></div>
+        <h3>Week 4</h3>
+        <p>Social + email ingest. Auto-escalation. Expand from 5 to 15 brands.</p>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:0.35in;font-size:15px;">Stack: Python · LangGraph / Temporal · Postgres + pgvector · Next.js · Slack</p>
+    <div class="footer"><span>Mayank Bansal · Think9 Challenge</span><span>08 / 10</span></div>
+    <div class="progress"><span style="width:80%"></span></div>
+  </section>
+
+  <!-- 9 Why this wins -->
+  <section class="slide" style="--accent: var(--amber)">
+    <div class="label">Why this fits Think9</div>
+    <h1>Built for a 30-brand machine</h1>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Central by design</h3>
+        <p>One ingest and classification layer. Brand filters on top. Shared themes in the middle.</p>
+      </div>
+      <div class="card">
+        <h3>Operationally safe</h3>
+        <p>Agents draft. Humans approve. Severity rules owned with Quality, not invented by the model alone.</p>
+      </div>
+      <div class="card">
+        <h3>Compounding leverage</h3>
+        <p>One packaging standard or QC playbook fix helps multiple brands in the same week.</p>
+      </div>
+    </div>
+    <div class="footer"><span>Mayank Bansal · Think9 Challenge</span><span>09 / 10</span></div>
+    <div class="progress"><span style="width:90%"></span></div>
+  </section>
+
+  <!-- 10 Close -->
+  <section class="slide" style="--accent: var(--teal)">
+    <div class="label">Next step</div>
+    <h1 class="display">One hub. Many brands.<br/>Faster quality response.</h1>
+    <p class="sub">Working POC available now. 30-day plan ready to execute with a lean AI + ops pod.</p>
+    <div class="title-meta">
+      <div class="avatar">MB</div>
+      <div class="meta-text">
+        <div class="name">Mayank Bansal</div>
+        <div class="role">Track 5 · Feedback &amp; Quality Hub · think9-feedback-hub</div>
+      </div>
+    </div>
+    <div class="close-cta">
+      <strong>Demo:</strong>
+      <span>streamlit run app.py</span>
+    </div>
+    <div class="footer"><span>Mayank Bansal · Think9 AI Challenge</span><span>10 / 10</span></div>
+    <div class="progress"><span style="width:100%"></span></div>
+  </section>
+
+</body>
+</html>
